@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja" data-lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,9 +10,161 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="favicon.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet" />
+  <style>
+    html[data-lang="ja"] .page[data-lang="en"],
+    html[data-lang="en"] .page[data-lang="ja"] { display: none; }
+    .page[data-lang="ja"], .page[data-lang="ja"] * { font-family: 'UglyDave', 'Klee One', cursive !important; }
+    .page[data-lang="ja"] .w { letter-spacing: 0.02em; }
+    .lang-toggle {
+      position: fixed; top: 0.9rem; right: 1.1rem; z-index: 100;
+      font-family: 'UglyDave', 'Klee One', cursive; font-size: 14px;
+      background: transparent; color: #555; border: 1px solid #aaa;
+      border-radius: 999px; padding: 0.15rem 0.75rem; cursor: pointer;
+      transform: rotate(-2deg);
+    }
+    .lang-toggle:hover { color: #222; border-color: #555; }
+  </style>
+  <script>
+    (function () {
+      var lang = 'ja';
+      try { lang = localStorage.getItem('site-lang') || 'ja'; } catch (e) {}
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
 </head>
 <body>
-  <div class="page">
+  <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+
+  <div class="page" data-lang="ja" lang="ja">
+    <div class="grid"></div>
+
+    <span class="ink" style="top:0.85rem;left:2rem;font-size:12px;transform:rotate(-2.5deg);opacity:0.7;">下書き その4 — たぶん完成？</span>
+    <span class="ink" style="top:10rem;right:1.4rem;font-size:80px;transform:rotate(9deg);opacity:0.03;">？</span>
+    <span class="ink" style="bottom:8rem;left:0.6rem;font-size:10px;transform:rotate(-90deg);opacity:0.5;">まだ共有しないで</span>
+    <span class="ink" style="top:52%;right:1.5rem;font-size:10px;transform:rotate(4deg);opacity:0.5;">あとで直す →</span>
+
+    <header class="top">
+      <div>
+        <img src="logo.png" alt="logo" style="width:60px;opacity:0.7;" />
+
+        <span class="pen-name">[redacted]</span>
+        <span class="pen-name-sub">これが本名です</span>
+      </div>
+      <nav class="nav">
+        <a href="#writing">作品</a>
+        <a href="#readers">読者のかたへ</a>
+        <a href="#contact">連絡先</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div class="line-row">
+        <span class="w c-dark up2">作家。</span>
+        <span class="w c-mid dn1">研究者。</span>
+        <span class="w c-muted tl1">（博士号、日本のどこかで）</span>
+      </div>
+      <div class="line-row">
+        <span class="w c-muted tl2">匿名なのは、</span>
+        <span class="w c-muted up1">自分で選んだから。</span>
+        <span class="bubble">わざとです</span>
+      </div>
+      <div class="line-row">
+        <span class="w c-faint scratch tl1">名前はどうでもいい —</span>
+        <span class="w c-mid dn1">大事なのは作品のほう。</span>
+      </div>
+      <div class="todo">
+        <span>ちゃんとした自己紹介を書く</span>
+        <span>写真を載せる ← 絶対いや</span>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="sec-head">作品</div>
+      <a class="book-row" href="#">
+        <div>
+          <span class="btitle">
+            <span class="w up1">43.7</span>
+            <span class="w dn2">ヘルツ</span>
+            <span class="w up2">—</span>
+            <span class="w dn1">長編小説</span>
+          </span>
+          <span class="bstatus">エージェント募集中 &nbsp;<span class="aside-note">← 応援してください</span></span>
+        </div>
+        <span class="bside">たぶん、いちばんの自信作</span>
+      </a>
+      <a class="book-row" href="https://redacted0writes.github.io/and-other-stories/" target="_blank" rel="noopener">
+        <div>
+          <span class="btitle">
+            <span class="w dn2">and</span>
+            <span class="w up1">Other</span>
+            <span class="w dn1">Stories</span>
+          </span>
+          <span class="bstatus">先行読者版あります →</span>
+        </div>
+        <span class="bside">まずはこちらから</span>
+      </a>
+    </section>
+
+    <section class="section" id="fragments">
+      <div class="sec-head">断片</div>
+      <div class="excerpt-block">
+        <div class="etxt">
+          <span class="w up1">名前は、</span><span class="w dn1">その人が誰かを</span><span class="w up2">示す。</span><span class="w dn2">誰かであるということは、</span><span class="w up1">時間を越えて</span><span class="w dn1">自分が</span><span class="w up2">続いていく</span><span class="w dn2">ということだ。</span>
+        </div>
+        <div class="esrc">— 『43.7ヘルツ』草稿より</div>
+      </div>
+      <div class="excerpt-block">
+        <div class="etxt">
+          <span class="w dn1">理屈は</span><span class="w up2">正しかった。</span><span class="w dn2">それでも</span><span class="w up1">彼女は、</span><span class="w dn1">暖かい</span><span class="w up2">明かりを</span><span class="w dn2">あと四分だけ、</span><span class="w up1">つけたままにした。</span>
+        </div>
+        <div class="esrc">— 『and Other Stories』より</div>
+      </div>
+    </section>
+
+    <section class="section" id="readers">
+      <div class="sec-head">読者のかたへ</div>
+      <p class="readers-txt">
+        <span class="w up1">『and Other Stories』</span><span class="w dn1">の先行版、</span>
+        <span class="w up2">出ました。</span><br/><br/>
+        <span class="w dn1">それか、</span><span class="w up2">ARCチームに</span>
+        <span class="w dn2">入りませんか —</span>
+        <span class="w up1">発売前に読んで、</span><span class="w dn1">感想をください。</span><br/>
+        <span class="w up1">このごちゃごちゃの、</span><span class="w dn1">一部になってください。</span>
+      </p>
+      <a href="https://redacted0writes.github.io/and-other-stories/" target="_blank" rel="noopener" class="readers-link">
+        『and Other Stories』を読む →
+      </a>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="sec-head">連絡先</div>
+      <p class="readers-txt">
+        <span class="w up1">ちゃんと</span>
+        <span class="w dn1">いるのは</span>
+        <span class="w up2">Instagram</span>
+        <span class="w dn2">です。</span>
+        <span class="w c-faint scratch up2">ほかは仮置き</span>
+      </p>
+    </section>
+
+    <footer class="footer">
+      <a href="https://www.instagram.com/redacted_author/" target="_blank" rel="noopener">instagram</a>
+      <a href="#">amazon</a>
+      <a href="#">goodreads</a>
+    </footer>
+
+    <div class="corner">
+      1ページ目（全？？？ページ）<br/>
+      最終更新：わからない
+    </div>
+  </div>
+
+
+  <div class="page" data-lang="en" lang="en">
     <div class="grid"></div>
 
     <span class="ink" style="top:0.85rem;left:2rem;font-size:12px;transform:rotate(-2.5deg);opacity:0.7;">draft #4 — maybe final?</span>
@@ -28,9 +180,9 @@
         <span class="pen-name-sub">my actual name</span>
       </div>
       <nav class="nav">
-        <a href="#writing">writing</a>
-        <a href="#readers">readers</a>
-        <a href="#contact">contact</a>
+        <a href="#writing-en">writing</a>
+        <a href="#readers-en">readers</a>
+        <a href="#contact-en">contact</a>
       </nav>
     </header>
 
@@ -55,7 +207,7 @@
       </div>
     </section>
 
-    <section class="section" id="writing">
+    <section class="section" id="writing-en">
       <div class="sec-head">writing</div>
       <a class="book-row" href="#">
         <div>
@@ -82,7 +234,7 @@
       </a>
     </section>
 
-    <section class="section" id="fragments">
+    <section class="section" id="fragments-en">
       <div class="sec-head">fragments</div>
      <div class="excerpt-block">
   <div class="etxt">
@@ -98,7 +250,7 @@
 </div>
     </section>
 
-    <section class="section" id="readers">
+    <section class="section" id="readers-en">
       <div class="sec-head">for readers</div>
       <p class="readers-txt">
         <span class="w up1">Read</span> <span class="w dn1">"and</span>
@@ -121,7 +273,7 @@
       </a>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section" id="contact-en">
       <div class="sec-head">contact</div>
       <p class="readers-txt">
         <span class="w up1">Instagram</span>
@@ -145,6 +297,21 @@
       last edited: no idea
     </div>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('langToggle');
+      function apply(lang) {
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        btn.textContent = lang === 'ja' ? 'EN' : '日本語';
+        try { localStorage.setItem('site-lang', lang); } catch (e) {}
+      }
+      apply(document.documentElement.getAttribute('data-lang') || 'ja');
+      btn.addEventListener('click', function () {
+        apply(document.documentElement.getAttribute('data-lang') === 'ja' ? 'en' : 'ja');
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
